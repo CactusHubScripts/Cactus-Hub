@@ -1,37 +1,31 @@
--- Cactus Hub | Universal Loader
+-- Docs 
+-- https://github.com/Cobruhehe/expert-octo-doodle
 
-local Scripts = {
-    [10762636904]    = "https://raw.githubusercontent.com/cactusscripts/Cactus-Hub/refs/heads/main/Cameraman", -- Camera TD
-    [10764633350]    = "https://pastebin.com/raw/r18zvmq3",                                                     -- Sakudun TD
-    [10772095908]    = "https://raw.githubusercontent.com/cactusscripts/Cactus-Hub/refs/heads/main/8%20bit",   -- 8Bit TD
-    [10771908014]    = "https://raw.githubusercontent.com/cactusscripts/Cactus-Hub/refs/heads/main/dragon",     -- Dragon TD
-    [90749532382026] = "https://raw.githubusercontent.com/cactusscripts/Cactus-Hub/refs/heads/main/dragon",     -- Dragon TD (match)
-    [6069634717]     = "https://raw.githubusercontent.com/cactusscripts/Cactus-Hub/refs/heads/main/sorcerer",   -- Sorcerer TD
-    [7703614594]     = "https://raw.githubusercontent.com/cactusscripts/Cactus-Hub/refs/heads/main/garden",     -- Garden TD
-    [10231502419]    = "https://raw.githubusercontent.com/cactusscripts/Cactus-Hub/refs/heads/main/snack",      -- Snack TD
-    [10772478335]    = "https://raw.githubusercontent.com/cactusscripts/Cactus-Hub/refs/heads/main/astro",      -- Skibidi Astro TD
-    [10768556372]    = "https://raw.githubusercontent.com/cactusscripts/Cactus-Hub/refs/heads/main/candy",      -- Candy Kingdom Defense
-    [4778845442]     = "https://raw.githubusercontent.com/cactusscripts/Cactus-Hub/refs/heads/main/toilet",     -- Toilet TD
-    [10771877027]    = "https://raw.githubusercontent.com/cactusscripts/Cactus-Hub/refs/heads/main/masters",    -- Toilet Masters TD
-}
+local Arqel = loadstring(game:HttpGet("https://cdn.jnkie.com/arquelui.lua"))()
 
-local PlaceScripts = {
-    [93712201161812]  = "https://raw.githubusercontent.com/cactusscripts/Cactus-Hub/refs/heads/main/legacy",   -- Legacy TTD
-    [131703399727686] = "https://raw.githubusercontent.com/cactusscripts/Cactus-Hub/refs/heads/main/legacy",   -- Legacy TTD (match)
-}
+Arqel.Appearance.Title = "Cactus Hub"
+Arqel.Appearance.Icon = "rbxassetid://134697043118282"
+Arqel.Links.Discord = "https://discord.gg/CP2RHTgbFT"
+Arqel.Storage.FileName = "Jnkie_key"
+-- Arqel.Options.KeylessUI = true
 
-if not game:IsLoaded() then game.Loaded:Wait() end
 
-local url = PlaceScripts[game.PlaceId] or Scripts[game.GameId]
-if not url then
-    game.Players.LocalPlayer:Kick("[Cactus Hub] This game is not supported.")
-    return
-end
+Arqel.Theme.Accent = Color3.fromRGB(110, 60, 255)
+Arqel.Theme.AccentHover = Color3.fromRGB(130, 90, 255)
+Arqel.Theme.Background = Color3.fromRGB(10, 10, 20)
+Arqel.Theme.Header = Color3.fromRGB(15, 15, 30)
+Arqel.Theme.Input = Color3.fromRGB(20, 20, 40)
+Arqel.Theme.Text = Color3.fromRGB(255, 255, 255)
+Arqel.Theme.TextDim = Color3.fromRGB(160, 160, 200)
+Arqel.Theme.Success = Color3.fromRGB(0, 220, 180)
+Arqel.Theme.Error = Color3.fromRGB(255, 70, 90)
+Arqel.Theme.StatusIdle = Color3.fromRGB(120, 100, 200)
 
-local ok, err = pcall(function()
-    loadstring(game:HttpGet(url))()
-end)
 
-if not ok then
-    error("[Cactus Hub] Failed to load: " .. tostring(err), 0)
-end
+
+
+Arqel:LaunchJunkie({
+    Service = "Cactus Hub",
+    Identifier = "1249115",
+    Provider = "Cactus Hub"
+})
